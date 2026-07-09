@@ -52,10 +52,10 @@ export function SignUpForm({
   return (
     <div className={cn('flex flex-col gap-6', className)} {...props}>
       {success ? (
-        <Card>
+        <Card className="border-slate-200 bg-white/90 shadow-xl shadow-slate-200/80 backdrop-blur">
           <CardHeader>
-            <CardTitle className="text-2xl">Thank you for signing up!</CardTitle>
-            <CardDescription>Check your email to confirm</CardDescription>
+            <CardTitle className="text-2xl font-black text-slate-950">Thank you for signing up!</CardTitle>
+            <CardDescription className="text-slate-500">Check your email to confirm</CardDescription>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
@@ -65,16 +65,19 @@ export function SignUpForm({
           </CardContent>
         </Card>
       ) : (
-        <Card>
+        <Card className="border-slate-200 bg-white/90 shadow-xl shadow-slate-200/80 backdrop-blur">
           <CardHeader>
-            <CardTitle className="text-2xl">Sign up</CardTitle>
-            <CardDescription>Create a new account</CardDescription>
+            <div className="mb-2 flex size-11 items-center justify-center rounded-xl bg-slate-950 text-base font-black text-white">
+              G
+            </div>
+            <CardTitle className="text-2xl font-black tracking-tight text-slate-950">Sign up</CardTitle>
+            <CardDescription className="text-slate-500">새 계정을 만들고 게시판을 시작해보세요.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSignUp}>
               <div className="flex flex-col gap-6">
                 <div className="grid gap-2">
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email" className="font-bold text-slate-700">Email</Label>
                   <Input
                     id="email"
                     type="email"
@@ -85,7 +88,7 @@ export function SignUpForm({
                 </div>
                 <div className="grid gap-2">
                   <div className="flex items-center">
-                    <Label htmlFor="password">Password</Label>
+                    <Label htmlFor="password" className="font-bold text-slate-700">Password</Label>
                   </div>
                   <Input
                     id="password"
@@ -96,7 +99,7 @@ export function SignUpForm({
                 </div>
                 <div className="grid gap-2">
                   <div className="flex items-center">
-                    <Label htmlFor="repeat-password">Repeat Password</Label>
+                    <Label htmlFor="repeat-password" className="font-bold text-slate-700">Repeat Password</Label>
                   </div>
                   <Input
                     id="repeat-password"
@@ -106,13 +109,13 @@ export function SignUpForm({
                     onChange={(e) => setRepeatPassword(e.target.value)} />
                 </div>
                 {error && <p className="text-sm text-red-500">{error}</p>}
-                <Button type="submit" className="w-full" disabled={isLoading}>
+                <Button type="submit" className="h-11 w-full bg-slate-950 font-bold hover:bg-teal-600" disabled={isLoading}>
                   {isLoading ? 'Creating an account...' : 'Sign up'}
                 </Button>
               </div>
-              <div className="mt-4 text-center text-sm">
+              <div className="mt-5 text-center text-sm text-slate-500">
                 Already have an account?{' '}
-                <a href="/login" className="underline underline-offset-4">
+                <a href="/login" className="font-bold text-slate-950 underline underline-offset-4">
                   Login
                 </a>
               </div>
